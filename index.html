@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181717">
+  <meta name="description" content="Курсы по информатике для 7–11 классов гимназии №116 Санкт-Петербурга. Школьная программа, ОГЭ и КЕГЭ.">
+  <title>Информатика · Гимназия №116</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <div class="school-bar">
+    <div class="wrap school-bar-inner">
+      <span>ГБОУ гимназия №116 <span class="city">· Санкт-Петербург</span></span>
+      <a href="https://gymn116.ru/">Сайт гимназии <span class="icon icon-external" aria-hidden="true"></span></a>
+    </div>
+  </div>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Информатика гимназии №116, главная">
+        <span class="brand-mark" aria-hidden="true">116</span>
+        <span><b>Информатика</b><small>Учебный портал</small></span>
+      </a>
+      <nav class="primary-nav" aria-label="Основная навигация">
+        <a href="#courses" aria-current="location">Курсы</a>
+        <a href="#exams">Экзамены</a>
+        <a href="#help">Помощь</a>
+      </nav>
+      <a class="button button-outline header-login" href="https://116spb.ru/login/index.php"><span class="icon icon-user" aria-hidden="true"></span><span>Войти<span class="login-detail"> в Moodle</span></span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-visual" aria-hidden="true">
+        <img src="assets/classroom.webp" width="1250" height="833" alt="" fetchpriority="high">
+        <div class="hero-print"><span></span><span></span><span></span><span></span></div>
+        <span class="hero-mark" aria-hidden="true">&lt;/&gt;</span>
+      </div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="kicker"><span></span> Учебный портал гимназии №116</p>
+          <h1 id="hero-title">Информатика</h1>
+          <p class="hero-description">Школьные курсы для 7–11 классов, практика по алгоритмам и подготовка к ОГЭ и&nbsp;КЕГЭ.</p>
+          <a class="button button-red" href="#courses"><span class="icon icon-grid" aria-hidden="true"></span> К списку курсов</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <aside class="notice" aria-labelledby="notice-title">
+        <span class="notice-icon" aria-hidden="true">i</span>
+        <div>
+          <h2 id="notice-title">Как записаться на курс</h2>
+          <p>Войдите в Moodle, выберите курс и введите кодовое слово с первого занятия.</p>
+        </div>
+        <a class="text-link" href="#help">Инструкция</a>
+      </aside>
+
+      <section class="courses" id="courses" aria-labelledby="courses-title">
+        <div class="section-head">
+          <div>
+            <h2 id="courses-title">Учебные курсы</h2>
+            <p>Выберите свой класс или направление подготовки.</p>
+          </div>
+          <div class="search" data-enhancement hidden>
+            <span class="icon icon-search" aria-hidden="true"></span>
+            <label class="sr-only" for="course-search">Поиск по курсам</label>
+            <input id="course-search" type="search" placeholder="Найти курс" autocomplete="off" enterkeyhint="search">
+          </div>
+        </div>
+        <div class="catalog-controls" data-enhancement hidden>
+          <div class="filters" role="group" aria-label="Фильтр курсов">
+            <button type="button" data-filter="all" aria-pressed="true">Все курсы</button>
+            <button type="button" data-filter="7" aria-pressed="false">7 класс</button>
+            <button type="button" data-filter="8" aria-pressed="false">8 класс</button>
+            <button type="button" data-filter="9" aria-pressed="false">9 класс</button>
+            <button type="button" data-filter="10" aria-pressed="false">10 класс</button>
+            <button type="button" data-filter="11" aria-pressed="false">11 класс</button>
+            <button type="button" data-filter="exam" aria-pressed="false">Экзамены</button>
+          </div>
+          <p class="result-count" role="status" aria-atomic="true">11 курсов</p>
+        </div>
+
+        <div class="course-grid">
+          <article class="course-card" data-groups="7">
+            <span class="course-mark" aria-hidden="true">7</span>
+            <div class="course-copy">
+              <p class="course-category">Школьный курс</p>
+              <h3><a href="https://116spb.ru/course/view.php?id=4">7 класс</a></h3>
+              <p class="course-description">Информатика для учащихся 7-х классов.</p>
+            </div>
+            <span class="card-action" aria-hidden="true"><span class="icon icon-external"></span></span>
+          </article>
+          <article class="course-card" data-groups="8">
+            <span class="course-mark" aria-hidden="true">8</span>
+            <div class="course-copy">
+              <p class="course-category">Школьный курс</p>
+              <h3><a href="https://116spb.ru/course/view.php?id=5">8 класс</a></h3>
+              <p class="course-description">Информатика для учащихся 8-х классов.</p>
+            </div>
+            <span class="card-action" aria-hidden="true"><span class="icon icon-external"></span></span>
+          </article>
+          <article class="course-card variant" data-groups="8">
+            <span class="course-mark" aria-hidden="true">8</span>
+            <div class="course-copy">
+              <p class="course-category">1 час в неделю</p>
+              <h3><a href="https://116spb.ru/course/view.php?id=19">8 класс · ФОП</a></h3>
+              <p class="course-description">Курс по федеральной образовательной программе.</p>
+            </div>
+            <span class="card-action" aria-hidden="true"><span class="icon icon-external"></span></span>
+          </article>
+          <article class="course-card variant" data-groups="9">
+            <span class="course-mark" aria-hidden="true">9</span>
+            <div class="course-copy">
+              <p class="course-category">1 час в неделю</p>
+              <h3><a href="https://116spb.ru/course/view.php?id=20">9 класс · ФОП</a></h3>
+              <p class="course-description">Курс по федеральной образовательной программе.</p>
+            </div>
+            <span class="card-action" aria-hidden="true"><span class="icon icon-external"></span></span>
+          </article>
+          <article class="course-card" data-groups="9">
+            <span class="course-mark" aria-hidden="true">9</span>
+            <div class="course-copy">
+              <p class="course-category">Профильный курс</p>
+              <h3><a href="https://116spb.ru/course/view.php?id=6">9 класс · профиль</a></h3>
+              <p class="course-description">Информатика для учащихся 9 «Б» класса.</p>
+            </div>
+            <span class="card-action" aria-hidden="true"><span class="icon icon-external"></span></span>
+          </article>
+          <article class="course-card" data-groups="10">
+            <span class="course-mark" aria-hidden="true">10</span>
+            <div class="course-copy">
+              <p class="course-category">1 час в неделю</p>
+              <h3><a href="https://116spb.ru/course/view.php?id=17">10 класс · базовый</a></h3>
+              <p class="course-description">Базовый курс информатики для 10-го класса.</p>
+            </div>
+            <span class="card-action" aria-hidden="true"><span class="icon icon-external"></span></span>
+          </article>
+          <article class="course-card variant" data-groups="10">
+            <span class="course-mark" aria-hidden="true">10</span>
+            <div class="course-copy">
+              <p class="course-category">4 часа в неделю</p>
+              <h3><a href="https://116spb.ru/course/view.php?id=15">10 класс · профиль</a></h3>
+              <p class="course-description">Углублённая информатика для учащихся 10 «Б» класса.</p>
+            </div>
+            <span class="card-action" aria-hidden="true"><span class="icon icon-external"></span></span>
+          </article>
+          <article class="course-card variant" data-groups="11">
+            <span class="course-mark" aria-hidden="true">11</span>
+            <div class="course-copy">
+              <p class="course-category">4 часа в неделю</p>
+              <h3><a href="https://116spb.ru/course/view.php?id=14">11 класс · профиль</a></h3>
+              <p class="course-description">Углублённая информатика для учащихся 11-го класса.</p>
+            </div>
+            <span class="card-action" aria-hidden="true"><span class="icon icon-external"></span></span>
+          </article>
+          <article class="course-card special" data-groups="exam 9">
+            <span class="course-mark" aria-hidden="true">ОГЭ</span>
+            <div class="course-copy">
+              <p class="course-category">Экзамены</p>
+              <h3><a href="https://116spb.ru/course/view.php?id=8">Подготовка к ОГЭ</a></h3>
+              <p class="course-description">Курс подготовки к основному государственному экзамену.</p>
+            </div>
+            <span class="card-action" aria-hidden="true"><span class="icon icon-external"></span></span>
+          </article>
+          <article class="course-card special" data-groups="exam 11">
+            <span class="course-mark" aria-hidden="true">КЕГЭ</span>
+            <div class="course-copy">
+              <p class="course-category">Экзамены</p>
+              <h3><a href="https://116spb.ru/course/view.php?id=12">Тесты КЕГЭ</a></h3>
+              <p class="course-description">Тесты для подготовки к компьютерному ЕГЭ по информатике.</p>
+            </div>
+            <span class="card-action" aria-hidden="true"><span class="icon icon-external"></span></span>
+          </article>
+          <article class="course-card special" data-groups="practice">
+            <span class="course-mark" aria-hidden="true">R</span>
+            <div class="course-copy">
+              <p class="course-category">Практика</p>
+              <h3><a href="https://116spb.ru/course/view.php?id=7">Исполнитель «Робот»</a></h3>
+              <p class="course-description">Основы алгоритмизации на примере исполнителя «Робот-садовник».</p>
+            </div>
+            <span class="card-action" aria-hidden="true"><span class="icon icon-external"></span></span>
+          </article>
+        </div>
+        <div class="empty" hidden>
+          <h3>Курсы не найдены</h3>
+          <p>Попробуйте другой запрос или сбросьте фильтры.</p>
+          <button type="button" class="button button-outline" id="reset-catalog">Показать все курсы</button>
+        </div>
+      </section>
+
+      <section class="exam-strip" id="exams" aria-labelledby="exam-title">
+        <div>
+          <h2 id="exam-title">Подготовка к экзаменам</h2>
+          <p>Курс по ОГЭ и тесты для компьютерного ЕГЭ.</p>
+        </div>
+        <div class="exam-links">
+          <a class="button button-light" href="https://116spb.ru/course/view.php?id=8">ОГЭ</a>
+          <a class="button button-light" href="https://116spb.ru/course/view.php?id=12">КЕГЭ</a>
+        </div>
+      </section>
+
+      <section class="help" id="help" aria-labelledby="help-title">
+        <div>
+          <h2 id="help-title">Помощь с доступом</h2>
+          <p>Вход, запись на курс и восстановление пароля.</p>
+        </div>
+        <div class="help-items">
+          <details open>
+            <summary>Как открыть материалы курса?</summary>
+            <div>
+              <p><a href="https://116spb.ru/login/index.php">Войдите в Moodle</a>, откройте нужный курс и введите кодовое слово. Его выдают на первом занятии. Если у вас ещё нет учётной записи или кодового слова, обратитесь к учителю информатики.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Что делать, если я забыл пароль?</summary>
+            <div>
+              <p>На <a href="https://116spb.ru/login/index.php">странице входа</a> нажмите «Забыли логин или пароль?» и следуйте подсказкам Moodle.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#top" aria-label="Информатика гимназии №116, в начало">
+        <span class="brand-mark" aria-hidden="true">116</span>
+        <span><b>Информатика</b><small>Гимназия №116 · Санкт-Петербург</small></span>
+      </a>
+      <nav aria-label="Ссылки в подвале">
+        <a href="https://116spb.ru/course/index.php">Каталог Moodle</a>
+        <a href="https://gymn116.ru/">Сайт гимназии</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
