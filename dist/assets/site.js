@@ -48,9 +48,9 @@ reset.addEventListener('click', () => {
 
 const navigation = [...document.querySelectorAll('.primary-nav a')];
 function updateNavigation() {
-  const current = navigation.find(link => link.hash === location.hash) || navigation[0];
+  const current = navigation.find(link => link.hash === location.hash);
   for (const link of navigation) link.removeAttribute('aria-current');
-  current.setAttribute('aria-current', 'location');
+  current?.setAttribute('aria-current', 'location');
 }
 
 window.addEventListener('hashchange', updateNavigation);
