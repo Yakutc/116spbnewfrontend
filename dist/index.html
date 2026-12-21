@@ -8,8 +8,8 @@
   <title>Информатика · Гимназия №116</title>
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="preload" href="assets/onest.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=campus">
-  <script defer src="assets/site.js?v=campus"></script>
+  <link rel="stylesheet" href="assets/site.css?v=facade1">
+  <script defer src="assets/site.js?v=facade1"></script>
   <script defer src="assets/geometry.js"></script>
 </head>
 <body id="top">
@@ -27,7 +27,43 @@
   </svg>
   <a class="skip" href="#courses">К списку курсов</a>
   <div class="campus">
-    <img class="building" src="assets/gymnasium.jpg" fetchpriority="high" width="1280" height="696" alt="Здание гимназии № 116 в Красногвардейском переулке">
+    <div class="campus-view">
+      <div class="shot">
+        <img class="building" src="assets/gymnasium.jpg" fetchpriority="high" width="1280" height="696" alt="Здание гимназии № 116 в Красногвардейском переулке">
+        <svg class="facade" aria-hidden="true" viewBox="0 0 1280 696" fill="none" stroke="white" stroke-linejoin="round" stroke-linecap="round">
+          <g class="guides" stroke-width=".8">
+            <path pathLength="1" d="M92 272 861 194"/>
+            <path pathLength="1" d="M686 77 659 674"/>
+            <path pathLength="1" d="M1130 625 79 560"/>
+            <path pathLength="1" d="M109 606 1161 565"/>
+            <path pathLength="1" d="M1065 163 1114 660"/>
+          </g>
+          <g class="roof" stroke-width="2.1">
+            <path pathLength="1" d="M0 0 149 93 66 402 141 416 193 190 210 186 147 446"/>
+            <path pathLength="1" d="M128 164 228 146 305 199 295 253"/>
+            <path pathLength="1" d="M228 146 193 303 287 254 678 213 745 360 739 576"/>
+            <path pathLength="1" d="M287 254 231 567 662 602 678 213"/>
+            <path pathLength="1" d="M679 214 662 602 740 576 947 590 1109 601 1076 282 997 288"/>
+            <path pathLength="1" d="M727 318 737 318 736 277 781 273 M737 318 823 314"/>
+            <path pathLength="1" d="M1076 282 1109 601 1119 610"/>
+          </g>
+          <g class="windows" stroke-width="1.25">
+            <path pathLength="1" d="M286 316 301 315 295 360 279 361Z M317 305 333 304 327 350 310 350Z M352 305 369 304 362 353 345 354Z M386 314 404 312 398 361 380 362Z"/>
+            <path pathLength="1" d="M420 297 439 296 433 345 414 346Z M451 299 470 297 465 348 446 349Z M484 307 504 306 498 357 479 358Z M526 293 548 292 543 344 522 345Z"/>
+            <path pathLength="1" d="M575 285 597 283 594 337 571 338Z M627 302 650 301 647 356 624 357Z M270 388 288 387 280 444 263 444Z M309 399 327 398 320 454 301 454Z"/>
+            <path pathLength="1" d="M346 378 364 377 357 435 338 435Z M383 387 403 386 396 444 377 444Z M427 396 447 395 441 456 421 456Z M470 375 489 374 484 434 463 434Z"/>
+            <path pathLength="1" d="M511 384 531 383 526 445 505 445Z M550 394 571 393 567 456 545 456Z M583 382 605 381 602 444 579 444Z M623 369 646 368 644 434 620 434Z"/>
+            <path pathLength="1" d="M715 380 743 419 741 493 706 472Z M728 399 724 483 M715 396 741 430 M710 450 742 474"/>
+            <path pathLength="1" d="M810 340 857 338 857 376 810 377Z M810 349 857 347 M833 339 833 376 M810 399 858 399 858 439 810 439Z M832 399 832 439 M810 409 858 408"/>
+            <path pathLength="1" d="M881 399 921 398 923 439 883 439Z M899 398 900 439 M883 408 922 408 M811 462 828 462 828 504 811 504Z M842 462 859 462 860 505 842 505Z M885 463 925 463 926 506 886 505Z"/>
+          </g>
+          <g class="doors" stroke-width="1.6">
+            <path pathLength="1" d="M248 565 270 486 329 488 325 569 M356 572 380 490 456 493 460 580 M502 582 510 495 609 497 617 598"/>
+            <path pathLength="1" d="M674 596 682 505 689 509 686 593 M694 588 701 510 741 524 740 576 M810 581 810 549 836 550 836 584 M862 585 862 553 877 553"/>
+          </g>
+        </svg>
+      </div>
+    </div>
     <header>
       <div class="wrap bar">
         <a class="brand" href="#top"><span class="mark"><img src="assets/mark.png" alt="" width="292" height="252"></span><span>Гимназия № 116<small>Санкт-Петербург</small></span></a>
@@ -45,7 +81,12 @@
       <h1>Информатика</h1>
       <p>Курсы для 7–11 классов, практические задания и подготовка к ОГЭ и КЕГЭ.</p>
       <a href="#courses" class="cta">Выбрать курс <svg aria-hidden="true" class="i"><use href="#i-down"/></svg></a>
-      <a class="address" href="https://yandex.ru/maps/?text=Санкт-Петербург%2C%20Красногвардейский%20переулок%2C%209"><svg aria-hidden="true" class="i"><use href="#i-pin"/></svg> Красногвардейский пер., 9</a>
+      <div class="caption">
+        <a class="address" href="https://yandex.ru/maps/?text=Санкт-Петербург%2C%20Красногвардейский%20переулок%2C%209"><svg aria-hidden="true" class="i"><use href="#i-pin"/></svg> Красногвардейский пер., 9</a>
+        <button type="button" class="replay" hidden aria-label="Повторить анимацию здания" title="Повторить анимацию здания">
+          <svg aria-hidden="true" class="i" viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1 6M4 4v6h6"/></svg>
+        </button>
+      </div>
     </div>
   </div>
   <main class="wrap">

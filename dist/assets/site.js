@@ -100,3 +100,37 @@ if (typeof dialog.showModal === 'function') {
     openCourses();
   });
 }
+
+// Start only once the photo is ready. Replay from the current end of the zoom.
+const view = document.querySelector('.campus-view');
+const photo = view.querySelector('.building');
+const shot = view.querySelector('.shot');
+const replay = document.querySelector('.replay');
+const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+
+function updateMotion() {
+  const enabled = motion.matches && photo.naturalWidth > 0;
+  replay.hidden = !enabled;
+  view.classList.toggle('playing', enabled);
+  if (!enabled) view.classList.remove('pull-back');
+}
+
+photo.addEventListener('load', updateMotion, {once:true});
+motion.addEventListener('change', updateMotion);
+updateMotion();
+
+replay.addEventListener('click', () => {
+  const animations = shot.getAnimations({subtree:true});
+  const zoom = animations.find(a => a.animationName === 'approach');
+  if (zoom) {
+    // Change direction without jumping if replay is pressed mid-shot.
+    const duration = zoom.effect.getTiming().duration;
+    const time = Math.min(duration, zoom.currentTime);
+    view.classList.toggle('pull-back');
+    zoom.currentTime = duration - time;
+  }
+  for (const animation of animations) {
+    if (animation !== zoom) animation.currentTime = 0;
+    animation.play();
+  }
+});
