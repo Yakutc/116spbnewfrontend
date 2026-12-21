@@ -1,112 +1,102 @@
-const search = document.querySelector('#course-search');
-const courses = [...document.querySelectorAll('.course-card')];
-const filters = [...document.querySelectorAll('[data-filter]')];
-const count = document.querySelector('.result-count');
-const empty = document.querySelector('.empty');
-const reset = document.querySelector('#reset-catalog');
-const list = document.querySelector('.course-list');
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const plural = new Intl.PluralRules('ru');
-const countLabels = { one: 'курс', few: 'курса', many: 'курсов', other: 'курса' };
-let activeFilter = 'all';
-let catalogAnimation;
+const menu = document.querySelector('.toggle');
+const nav = document.querySelector('#navigation');
+const dialog = document.querySelector('dialog');
+const heading = dialog.querySelector('h2');
+const field = dialog.querySelector('.field');
+const input = field.querySelector('input');
+const results = dialog.querySelector('.results');
+const notice = dialog.querySelector('[role=status]');
+const search = document.querySelector('.search');
+const dismiss = dialog.querySelector('.dismiss');
+const courses = new Map();
 
-function normalize(text) {
-  return text.toLocaleLowerCase('ru').replaceAll('ё', 'е');
+// The exam courses also appear in their respective grades.
+for (const link of document.querySelectorAll('.course, .extra')) {
+  if (!courses.has(link.href)) courses.set(link.href, link);
 }
 
-function updateCatalog() {
-  catalogAnimation?.cancel();
-  const terms = normalize(search.value).trim().split(/\s+/).filter(Boolean);
-  let visible = 0;
-
-  for (const course of courses) {
-    const groups = course.dataset.groups.split(' ');
-    const matchesFilter = activeFilter === 'all' || groups.includes(activeFilter);
-    const searchableText = normalize(course.querySelector('.course-copy').textContent);
-    course.hidden = !(matchesFilter && terms.every(term => searchableText.includes(term)));
-    if (!course.hidden) visible++;
-  }
-
-  for (const filter of filters) {
-    filter.setAttribute('aria-pressed', String(filter.dataset.filter === activeFilter));
-  }
-  count.textContent = visible + ' ' + countLabels[plural.select(visible)];
-  empty.hidden = visible !== 0;
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  nav.classList.toggle('open', open);
 }
 
-for (const filter of filters) {
-  filter.addEventListener('click', event => {
-    if (activeFilter === filter.dataset.filter) return;
-    activeFilter = filter.dataset.filter;
-    updateCatalog();
-    if (event.detail && !reducedMotion.matches) {
-      catalogAnimation = list.animate(
-        [{ opacity: .48, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
-        { duration: 230, easing: 'cubic-bezier(.23, 1, .32, 1)' }
-      );
+menu.hidden = false;
+menu.addEventListener('click', event => {
+  const opening = !nav.classList.contains('open');
+  setMenu(opening);
+  if (opening && !event.detail) nav.querySelector('a').focus();
+});
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) setMenu(false);
+});
+document.addEventListener('focusin', event => {
+  if (!nav.contains(event.target) && !menu.contains(event.target)) setMenu(false);
+});
+
+function normalize(value) {
+  return value.toLowerCase().replaceAll('ё', 'е');
+}
+
+function showResults() {
+  const words = normalize(input.value).trim().split(/\s+/);
+  const items = [];
+  for (const link of courses.values()) {
+    const groups = link.closest('.grade')?.querySelector('.label').textContent || '';
+    const text = normalize(groups + ' ' + link.textContent);
+    if (words.every(word => text.includes(word))) items.push(link.cloneNode(true));
+  }
+  results.replaceChildren(...items);
+  notice.textContent = items.length ? '' : 'Курсов не найдено. Попробуйте другое название или номер класса.';
+}
+
+function openCourses(grade) {
+  setMenu(false);
+  field.hidden = Boolean(grade);
+  notice.textContent = '';
+  if (grade) {
+    heading.textContent = grade.querySelector('.label').textContent;
+    results.replaceChildren(...Array.from(grade.querySelectorAll('.course'), a => a.cloneNode(true)));
+  } else {
+    heading.textContent = 'Поиск по курсам';
+    input.value = '';
+    showResults();
+  }
+  dialog.showModal();
+  dialog.scrollTop = 0;
+  (grade ? dismiss : input).focus({preventScroll: true});
+}
+
+if (typeof dialog.showModal === 'function') {
+  search.hidden = false;
+  search.addEventListener('click', () => openCourses());
+  input.addEventListener('input', showResults);
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      dialog.close();
     }
   });
-}
-
-search.addEventListener('input', updateCatalog);
-document.addEventListener('keydown', event => {
-  if (event.key !== '/' || event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented) return;
-  if (event.target.isContentEditable || event.target.matches('input, textarea, select')) return;
-
-  event.preventDefault();
-  search.focus();
-});
-reset.addEventListener('click', () => {
-  search.value = '';
-  activeFilter = 'all';
-  updateCatalog();
-  search.focus();
-});
-
-const navigation = [...document.querySelectorAll('.primary-nav a')];
-function updateNavigation() {
-  const current = navigation.find(link => link.hash === location.hash);
-  for (const link of navigation) link.removeAttribute('aria-current');
-  current?.setAttribute('aria-current', 'location');
-}
-
-window.addEventListener('hashchange', updateNavigation);
-updateNavigation();
-for (const control of document.querySelectorAll('[data-enhancement]')) control.hidden = false;
-
-// Keep the screen, keyboard and computer on one plane as the hero moves.
-const hero = document.querySelector('.hero');
-const machine = hero.querySelector('.machine');
-const pointer = hero.querySelector('.pointer');
-const spark = hero.querySelector('.spark-left');
-let pendingFrame = 0;
-
-function updateArtwork() {
-  pendingFrame = 0;
-  const bounds = hero.getBoundingClientRect();
-  const progress = Math.min(1, Math.max(0, -bounds.top / bounds.height));
-  machine.style.transform = 'translateY(' + 22 * progress + 'px)';
-  pointer.style.transform = 'translateY(' + -40 * progress + 'px) rotate(' + (-13 + 19 * progress) + 'deg)';
-  spark.style.transform = 'translateY(' + -20 * progress + 'px)';
-}
-
-function scheduleArtwork() {
-  if (!pendingFrame) pendingFrame = requestAnimationFrame(updateArtwork);
-}
-
-function configureMotion() {
-  if (reducedMotion.matches) {
-    catalogAnimation?.cancel();
-    window.removeEventListener('scroll', scheduleArtwork);
-    cancelAnimationFrame(pendingFrame);
-    pendingFrame = 0;
-    for (const layer of [machine, pointer, spark]) layer.style.removeProperty('transform');
-  } else {
-    window.addEventListener('scroll', scheduleArtwork, { passive: true });
-    scheduleArtwork();
+  for (const grade of document.querySelectorAll('.grade')) {
+    const trigger = grade.querySelector('summary');
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.addEventListener('click', event => {
+      event.preventDefault();
+      openCourses(grade);
+    });
   }
+  dismiss.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav.classList.contains('open')) {
+      setMenu(false);
+      menu.focus();
+    }
+    if (event.key !== '/' || event.altKey || event.ctrlKey || event.metaKey ||
+        event.defaultPrevented || dialog.open || event.target.isContentEditable ||
+        event.target.matches('input,textarea,select')) return;
+    event.preventDefault();
+    openCourses();
+  });
 }
-
-reducedMotion.addEventListener('change', configureMotion);
-configureMotion();
